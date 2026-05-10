@@ -1,0 +1,27 @@
+<input id="u" placeholder="User"><br>
+<button onclick="f()">Submit</button>
+<p id="result" ></p>
+
+
+<script>
+    function f(){
+        let u=document.getElementById("u").value;
+        let x= new XMLHttpRequest();
+
+
+        x.onload=()=>
+            document.getElementById("result").innerText=
+             (u == "admin") ? "valid user": "invalid";
+
+
+        x.open("GET","https://jsonplaceholder.typicode.com/todos/1")
+        // x.open()
+        x.send();
+
+
+
+
+
+
+    }
+</script>
